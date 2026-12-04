@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Liste de tâches</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 520px;
+        margin: 3rem auto;
+        padding: 0 1rem;
+      }
+      h1 {
+        text-align: center;
+      }
+      .add {
+        display: flex;
+        gap: 0.5rem;
+      }
+      .add input {
+        flex: 1;
+        padding: 0.5rem;
+      }
+      button {
+        padding: 0.5rem 0.8rem;
+        cursor: pointer;
+      }
+      ul {
+        list-style: none;
+        padding: 0;
+      }
+      li {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid #ddd;
+      }
+      li span {
+        flex: 1;
+      }
+      li.done span {
+        text-decoration: line-through;
+        color: #888;
+      }
+      form.inline {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Ma liste de tâches</h1>
+
+    <form class="add" action="/add" method="post">
+      <input type="text" name="title" placeholder="Nouvelle tâche" required />
+      <button type="submit">Ajouter</button>
+    </form>
+
+    <ul>
+      {% for id, title, done in tasks %}
+      <li class="{{ 'done' if done }}">
+        <form class="inline" action="/toggle/{{ id }}" method="post">
+          <button type="submit">{{ '↩' if done else '✓' }}</button>
+        </form>
+        <span>{{ title }}</span>
+        <form class="inline" action="/delete/{{ id }}" method="post">
+          <button type="submit">✕</button>
+        </form>
+      </li>
+      {% else %}
+      <li>Aucune tâche pour le moment.</li>
+      {% endfor %}
+    </ul>
+  </body>
+</html>
